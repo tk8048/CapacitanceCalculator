@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capacitance Converter</title>
+    <style>
+        :root {
+            --primary-color: #0d9488; /* Teal-600 */
+            --bg-color: #f0f9ff;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h1 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 0.5rem;
+            font-size: 1.125rem;
+            transition: border-color 0.2s;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .helper {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            margin-top: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Capacitance Converter</h1>
+
+    <div class="input-group">
+        <label for="capacitance">Capacitance (pF)</label>
+        <input type="number" id="capacitance" placeholder="Enter capacitance" step="any">
+        <div class="helper">Unit: picofarads (pF)</div>
+    </div>
+
+    <div class="input-group">
+        <label for="diameter">Diameter (µm)</label>
+        <input type="number" id="diameter" placeholder="Enter diameter" step="any">
+        <div class="helper">Unit: micrometers (µm)</div>
+    </div>
+</div>
+
+<script>
+    const capacitanceInput = document.getElementById('capacitance');
+    const diameterInput = document.getElementById('diameter');
+
+    // Constants
+    const PI = Math.PI;
+
+    // Formulas
+    // D = 10 * sqrt(C / pi)
+    // C = (pi * D^2) / 100
+
+    function updateDiameter() {
+        const C = parseFloat(capacitanceInput.value);
+        if (isNaN(C)) {
+            diameterInput.value = '';
+            return;
+        }
+        if (C < 0) {
+            diameterInput.value = 'Invalid';
+            return;
+        }
+        
+        const D = 10 * Math.sqrt(C / PI);
+        diameterInput.value = parseFloat(D.toFixed(3)); // Show up to 3 decimals
+    }
+
+    function updateCapacitance() {
+        const D = parseFloat(diameterInput.value);
+        if (isNaN(D)) {
+            capacitanceInput.value = '';
+            return;
+        }
+        if (D < 0) {
+            capacitanceInput.value = 'Invalid';
+            return;
+        }
+
+        const C = (PI * Math.pow(D, 2)) / 100;
+        capacitanceInput.value = parseFloat(C.toFixed(3)); // Show up to 3 decimals
+    }
+
+    capacitanceInput.addEventListener('input', updateDiameter);
+    diameterInput.addEventListener('input', updateCapacitance);
+</script>
+
+</body>
+</html>
